@@ -33,24 +33,19 @@ public class UserController {
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<UsuarioResponse> registrarUsuario(@RequestBody RegistrarUsuarioRequest request) {
-        log.info("POST /api/v1/usuarios - solicitud de registro recibida");
-
+        log.info("Solicitud de registro recibida");
         User registrado = userUseCase.registrarUsuario(request.toDomain());
-
-        log.info("POST /api/v1/usuarios - usuario creado con id {}", registrado.getId());
+        log.info("Usuario creado con id {}", registrado.getId());
         return ResponseEntity.status(HttpStatus.CREATED).body(UsuarioResponse.fromDomain(registrado));
     }
 
-    /** Ejemplo: GET /api/v1/usuarios?documentos=3000000000,4000000000 */
     @GetMapping
     public ResponseEntity<List<UsuarioResponse>> buscarPorDocumentos(@RequestParam("documentos") List<String> documentos) {
-        log.info("GET /api/v1/usuarios - consulta de {} documentos", documentos.size());
-
+        log.info("Consulta de {} documentos", documentos.size());
         List<UsuarioResponse> usuarios = consultarUsuariosUseCase.buscarPorDocumentos(documentos).stream()
                 .map(UsuarioResponse::fromDomain)
                 .toList();
-
-        log.info("GET /api/v1/usuarios - {} usuarios encontrados", usuarios.size());
+        log.info("{} usuarios encontrados", usuarios.size());
         return ResponseEntity.ok(usuarios);
     }
 }
